@@ -1,0 +1,103 @@
+﻿<Window x:Class="TaskManager.Views.TaskEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Задача"
+        Width="760" Height="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="44"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель ввода (как на скриншоте 2) -->
+            <StackPanel Grid.Column="0" Margin="14">
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Grid.Column="1" Text="Название" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Grid.Column="1" Text="Описание" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority}"/>
+                    <TextBlock Grid.Column="1" Text="Приоритет" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+                    <DatePicker SelectedDate="{Binding DueDate}"/>
+                    <TextBlock Grid.Column="1" Text="Дедлайн" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox ItemsSource="{Binding Categories}"
+                              SelectedItem="{Binding SelectedCategory}"
+                              DisplayMemberPath="Name"/>
+                    <TextBlock Grid.Column="1" Text="Категория" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </Grid>
+
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" FontWeight="Bold"
+                           TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Width="150" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <!-- Правая голубая область предпросмотра (как на скриншоте 2) -->
+            <Border Grid.Column="1" Background="{StaticResource PanelBlueBrush}"
+                    BorderBrush="{StaticResource BorderGreyBrush}" BorderThickness="1" Margin="0,14,14,14" Padding="14">
+                <StackPanel>
+                    <TextBlock FontSize="16" FontWeight="Bold" TextWrapping="Wrap">
+                        <Run Text="{Binding Title, Mode=OneWay}"/>
+                        <Run Text=" | Приоритет: "/>
+                        <Run Text="{Binding Priority, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap" Margin="0,10,0,0">
+                        <Run Text="Дедлайн: "/>
+                        <Run Text="{Binding DueDate, StringFormat=dd.MM.yyyy, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap" Margin="0,6,0,0">
+                        <Run Text="Категория: "/>
+                        <Run Text="{Binding SelectedCategory.Name, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Description, Mode=OneWay}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{StaticResource BottomBarBrush}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Content="Отмена" Command="{Binding CancelCommand}" Width="160" Margin="6,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
