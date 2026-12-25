@@ -1,12 +1,14 @@
 ﻿using System.Collections.ObjectModel;
-using System.Windows;
 using System.Windows.Input;
 using TaskManager.Models;
 using TaskManager.Services;
 
 namespace TaskManager.ViewModels;
 
-public class MainViewModel(ITaskService taskService, ICategoryService categoryService) : BaseViewModel
+public class MainViewModel(
+    ITaskService taskService,
+    ICategoryService categoryService,
+    IDialogService dialogService) : BaseViewModel
 {
     private User? _currentUser;
     private TaskItem? _selectedTask;
@@ -196,13 +198,9 @@ public class MainViewModel(ITaskService taskService, ICategoryService categorySe
         if (SelectedTask is null)
             return;
 
-        var result = MessageBox.Show(
-            $"Удалить задачу «{SelectedTask.Title}»?",
-            "Подтверждение удаления",
-            MessageBoxButton.YesNo,
-            MessageBoxImage.Question);
-
-        if (result != MessageBoxResult.Yes)
+        if (!dialogService.Confirm(
+                $"Удалить задачу «{SelectedTask.Title}»?",
+                "Подтверждение удаления"))
             return;
 
         await taskService.DeleteTaskAsync(SelectedTask.Id);
@@ -245,13 +243,9 @@ public class MainViewModel(ITaskService taskService, ICategoryService categorySe
         if (_currentUser is null || SelectedCategoryForManage is null || SelectedCategoryForManage.Id == 0)
             return;
 
-        var result = MessageBox.Show(
-            $"Удалить категорию «{SelectedCategoryForManage.Name}»? Задачи останутся без категории.",
-            "Подтверждение удаления",
-            MessageBoxButton.YesNo,
-            MessageBoxImage.Question);
-
-        if (result != MessageBoxResult.Yes)
+        if (!dialogService.Confirm(
+                $"Удалить категорию «{SelectedCategoryForManage.Name}»? Задачи останутся без категории.",
+                "Подтверждение удаления"))
             return;
 
         await categoryService.DeleteCategoryAsync(SelectedCategoryForManage.Id);

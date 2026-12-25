@@ -26,6 +26,7 @@ public partial class App : Application
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<ITaskService, TaskService>();
         services.AddSingleton<ICategoryService, CategoryService>();
+        services.AddSingleton<IDialogService, DialogService>();
 
         // ViewModels
         services.AddTransient<LoginViewModel>();
